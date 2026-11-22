@@ -73,7 +73,17 @@ export default function Home() {
             بعضها يبحث عن عقلٍ
             <br />
             <span>يحاورها.</span>
-          </h1>
+          </h1>          <p
+            style={{
+              marginTop: "28px",
+              color: "#b18a55",
+              fontSize: "16px",
+              fontWeight: 600,
+              letterSpacing: "0.5px",
+            }}
+          >
+            حمزة الفندي — مؤسس منصة مَدار
+          </p>
 
           <p className="hero-description">
             مَدار مساحة فكرية تجمع العقول،
