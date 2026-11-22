@@ -215,6 +215,79 @@ export default function Home() {
       </section>
 
       {/* Footer */}
+           <section
+        id="founder"
+        style={{
+          padding: "100px 8%",
+          background: "#f5f1e8",
+          color: "#273b35",
+          textAlign: "center",
+          borderTop: "1px solid rgba(177,138,85,0.25)",
+        }}
+      >
+        <div style={{ maxWidth: "850px", margin: "0 auto" }}>
+          <div
+            style={{
+              width: "150px",
+              height: "150px",
+              borderRadius: "50%",
+              border: "2px solid #b18a55",
+              margin: "0 auto 28px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              color: "#8b795e",
+              fontSize: "14px",
+            }}
+          >
+            الصورة الشخصية لاحقًا
+          </div>
+
+          <p style={{ color: "#b18a55", letterSpacing: "2px" }}>
+            عن المؤسس
+          </p>
+
+          <h2 style={{ fontSize: "36px", margin: "15px 0" }}>
+            حمزة الفندي
+          </h2>
+
+          <p style={{ color: "#8b795e", marginBottom: "35px" }}>
+            كاتب وباحث ومؤسس منصة مَدار
+          </p>
+
+          <blockquote
+            style={{
+              fontSize: "23px",
+              lineHeight: "1.9",
+              margin: "0 auto 35px",
+              color: "#273b35",
+            }}
+          >
+            ليست الحقيقة ما نألفه، ولا يصبح الرأي حقيقة لمجرد أننا نؤمن به.
+          </blockquote>
+
+          <p style={{ lineHeight: "2.2", marginBottom: "18px" }}>
+            أؤمن بأن المعرفة لا تبدأ حين نمتلك الإجابات، بل حين نمتلك الشجاعة
+            لنسائلها. وأن العقل لا يبلغ نضجه بتكرار ما يعرف، وإنما بقدرته على
+            مراجعة ما يظن أنه يعرف.
+          </p>
+
+          <p style={{ lineHeight: "2.2", marginBottom: "18px" }}>
+            لا أرى في الاختلاف خصومةً بالضرورة، ولا في السؤال اعتراضًا دائمًا؛
+            فقد يكون الاختلاف نافذةً نطل منها على ما لم نره، وقد يكون السؤال
+            أكثر صدقًا من إجابة متعجلة.
+          </p>
+
+          <p style={{ lineHeight: "2.2", marginBottom: "30px" }}>
+            ومن هذه الرؤية جاءت مَدار: مساحة لا تبحث عن عقل يكرر الأفكار، بل
+            عن عقول تحاورها، وتختبرها، وتمنحها فرصة للنمو والتجدد.
+          </p>
+
+          <p style={{ color: "#b18a55", fontSize: "20px" }}>
+            فالفكرة لا تنتهي عند صاحبها.
+          </p>
+        </div>
+      </section>
       <footer className="footer">
         <Link href="/" className="footer-brand">مَدار.</Link>
         <p>مساحة للفكر والحوار والمعرفة</p>
