@@ -236,22 +236,23 @@ export default function Home() {
         }}
       >
         <div style={{ maxWidth: "850px", margin: "0 auto" }}>
-          <div
-            style={{
-              width: "150px",
-              height: "150px",
-              borderRadius: "50%",
-              border: "2px solid #b18a55",
-              margin: "0 auto 28px",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              color: "#8b795e",
-              fontSize: "14px",
-            }}
-          >
-            الصورة الشخصية لاحقًا
-          </div>
+        
+<img
+  src="/founder.png"
+  alt="حمزة الفندي، مؤسس منصة مَدار"
+  style={{
+    width: "190px",
+    height: "240px",
+    objectFit: "cover",
+    objectPosition: "center 30%",
+    borderRadius: "12px",
+    border: "2px solid #b18a55",
+    boxShadow: "0 18px 45px rgba(39,59,53,0.14)",
+    margin: "0 auto 28px",
+    display: "block",
+  }}
+/>
+
 
           <p style={{ color: "#b18a55", letterSpacing: "2px" }}>
             عن المؤسس
