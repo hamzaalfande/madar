@@ -33,6 +33,7 @@ export default function Home() {
   const [kind, setKind] = useState<Submission["type"]>("question");
   const [content, setContent] = useState("");
   const [submissions, setSubmissions] = useState<Submission[]>([]);
+  const [databaseConfigured, setDatabaseConfigured] = useState<boolean | null>(null);
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState("");
@@ -43,8 +44,17 @@ export default function Home() {
         if (!response.ok) throw new Error("تعذر تحميل المشاركات");
         return response.json();
       })
-      .then((data) => setSubmissions(Array.isArray(data.submissions) ? data.submissions : []))
-      .catch(() => setNotice("عرض المشاركات المنشورة غير متاح حالياً. يمكن إرسال مشاركة بعد إعداد قاعدة البيانات."))
+      .then((data) => {
+        setSubmissions(Array.isArray(data.submissions) ? data.submissions : []);
+        setDatabaseConfigured(data.configured === true);
+        if (data.configured !== true) {
+          setNotice("استقبال المشاركات غير مفعّل بعد؛ يلزم إكمال ربط قاعدة البيانات قبل استقبال مساهمات القراء.");
+        }
+      })
+      .catch(() => {
+        setDatabaseConfigured(false);
+        setNotice("تعذر الاتصال بقاعدة البيانات حالياً. لن تُرسل مشاركتك حتى يعود الاتصال.");
+      })
       .finally(() => setLoading(false));
   }, []);
 
@@ -148,6 +158,7 @@ export default function Home() {
       <section className="community" id="community">
         <p className="section-overline">A THOUGHTFUL COMMUNITY</p><h2>لكل قارئٍ <em>صوت.</em><br />ولكل فكرةٍ مدار.</h2><p>المعرفة حوارٌ يتسع بالجميع.</p>
         <div className="published-community"><div className="community-heading"><h3>من مجلس القراء</h3><span>{submissions.length} مشاركة منشورة</span></div>
+          <p className="community-status" role="status">{loading ? "يجري التحقق من اتصال قاعدة البيانات…" : databaseConfigured ? "الاتصال متاح؛ المشاركات لا تظهر إلا بعد مراجعتها ونشرها." : "عرض المشاركات واستقبالها متوقف مؤقتاً إلى حين إكمال إعداد قاعدة البيانات."}</p>
           {loading ? <p className="empty-state">جارٍ تحميل المشاركات…</p> : submissions.length===0 ? <p className="empty-state">لم تُنشر مشاركات بعد. كن أول من يفتح باب الحوار.</p> : submissions.map((item)=><article className="reader-post" key={item.id}><div className="reader-post-head"><strong>{item.name}</strong><span>{types.find((t)=>t.value===item.type)?.label || "مشاركة"}</span><time>{new Date(item.created_at).toLocaleDateString("ar")}</time></div><p>{item.content}</p>{item.reply && <div className="author-reply"><strong>ردّ مَدار</strong><p>{item.reply}</p></div>}</article>)}
         </div>
       </section>
@@ -158,7 +169,7 @@ export default function Home() {
           <label htmlFor="reader-name">الاسم الذي سيظهر للقراء</label><input id="reader-name" value={name} onChange={(event)=>setName(event.target.value)} required minLength={2} maxLength={60} placeholder="اكتب اسمك" />
           <label htmlFor="reader-type">نوع المشاركة</label><select id="reader-type" value={kind} onChange={(event)=>setKind(event.target.value as Submission["type"])}>{types.map((item)=><option key={item.value} value={item.value}>{item.label}</option>)}</select>
           <label htmlFor="reader-content">مشاركتك</label><textarea id="reader-content" value={content} onChange={(event)=>setContent(event.target.value)} required minLength={8} maxLength={4000} rows={6} placeholder="اكتب سؤالك أو رأيك أو اعتراضك هنا..." />
-          <button className="gold-button submit-button" type="submit" disabled={sending}>{sending?"جارٍ الإرسال…":"إرسال المشاركة"} <span>←</span></button>
+          <button className="gold-button submit-button" type="submit" disabled={sending || databaseConfigured !== true}>{sending?"جارٍ الإرسال…":databaseConfigured === true?"إرسال المشاركة":"المشاركة غير متاحة حالياً"} <span>←</span></button>
           {notice && <p className="form-notice" role="status">{notice}</p>}
         </form>
       </section>
