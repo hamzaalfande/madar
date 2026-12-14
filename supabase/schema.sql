@@ -56,3 +56,7 @@ create policy "Anyone can read published Madar content"
   using (status = 'published');
 
 -- All content writes are performed by the authenticated server-side admin API.
+
+-- Explicit API-role privileges (RLS policies above still restrict the rows).
+grant select, insert on public.reader_submissions to anon, authenticated;
+grant select on public.madar_content to anon, authenticated;
