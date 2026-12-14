@@ -138,6 +138,7 @@ a{color:inherit;text-decoration:none}
 .community-heading{display:flex;justify-content:space-between;align-items:center}
 .community-heading h3{font-size:21px;margin:0;color:#eee5d6}
 .community-heading span{font-size:11px;color:var(--gold-light)}
+.community-status{max-width:850px;margin:12px auto 0;text-align:right;font-size:12px;line-height:1.9;color:#a9a092}
 .reader-post{border-bottom:1px solid var(--line);padding:22px 0}
 .reader-post-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .reader-post-head strong{color:#eee5d6;font-size:14px}
