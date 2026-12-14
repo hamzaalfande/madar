@@ -162,3 +162,19 @@ a{color:inherit;text-decoration:none}
 .submit-button:disabled{opacity:.6;cursor:wait}
 .form-notice{font-size:12px;line-height:1.9;color:#715a34;padding:10px 12px;border-right:2px solid #b18e53;background:#f2eadc}
 @media(max-width:700px){.library-section,.articles-section{padding:75px 0}.library-feature{grid-template-columns:1fr;gap:18px;padding:25px}.library-emblem{width:95px;height:95px;font-size:23px}.library-number{position:absolute;left:22px;top:22px}.article-meta{gap:15px}.published-community{margin-top:30px}.participate-section{grid-template-columns:1fr;padding:75px 8%;gap:30px}.discovery-tools{margin-top:0}.community-heading{align-items:flex-start;gap:10px;flex-direction:column}}
+
+
+/* Accessibility: visible keyboard focus and reduced-motion support */
+:where(a, button, input, select, textarea):focus-visible{
+  outline:2px solid var(--gold-light);
+  outline-offset:4px;
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+    scroll-behavior:auto !important;
+  }
+}
