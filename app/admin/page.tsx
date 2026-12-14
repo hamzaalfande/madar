@@ -2,7 +2,9 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 
-type ContentItem = { id: string; section: "article" | "book" | "discovery"; title: string; summary: string; body: string; status: "draft" | "published" };\n\ntype Submission = {
+type ContentItem = { id: string; section: "article" | "book" | "discovery"; title: string; summary: string; body: string; status: "draft" | "published" };
+
+type Submission = {
   id: string;
   name: string;
   type: string;
@@ -18,7 +20,12 @@ export default function AdminPage() {
   const [authenticated, setAuthenticated] = useState(false);
   const [checking, setChecking] = useState(true);
   const [password, setPassword] = useState("");
-  const [items, setItems] = useState<Submission[]>([]);\n  const [contentItems, setContentItems] = useState<ContentItem[]>([]);\n  const [contentSection, setContentSection] = useState<ContentItem["section"]>("article");\n  const [contentTitle, setContentTitle] = useState("");\n  const [contentSummary, setContentSummary] = useState("");\n  const [contentBody, setContentBody] = useState("");
+  const [items, setItems] = useState<Submission[]>([]);
+  const [contentItems, setContentItems] = useState<ContentItem[]>([]);
+  const [contentSection, setContentSection] = useState<ContentItem["section"]>("article");
+  const [contentTitle, setContentTitle] = useState("");
+  const [contentSummary, setContentSummary] = useState("");
+  const [contentBody, setContentBody] = useState("");
   const [replies, setReplies] = useState<Record<string, string>>({});
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState("");
@@ -28,7 +35,11 @@ export default function AdminPage() {
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "تعذر تحميل المشاركات.");
     setItems(data.submissions || []);
-    setReplies(Object.fromEntries((data.submissions || []).map((item: Submission) => [item.id, item.reply || ""])));\n    const contentResponse = await fetch("/api/admin/content", { cache: "no-store" });\n    const contentData = await contentResponse.json();\n    if (!contentResponse.ok) throw new Error(contentData.error || "تعذر تحميل محتوى المكتبة والمقالات.");\n    setContentItems(contentData.content || []);
+    setReplies(Object.fromEntries((data.submissions || []).map((item: Submission) => [item.id, item.reply || ""])));
+    const contentResponse = await fetch("/api/admin/content", { cache: "no-store" });
+    const contentData = await contentResponse.json();
+    if (!contentResponse.ok) throw new Error(contentData.error || "تعذر تحميل محتوى المكتبة والمقالات.");
+    setContentItems(contentData.content || []);
   }, []);
 
   useEffect(() => {
