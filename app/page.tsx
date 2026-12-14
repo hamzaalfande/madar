@@ -3,6 +3,8 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
+type ContentEntry = { id: string; section: "article" | "book" | "discovery"; title: string; summary: string; body: string; created_at: string };
+
 type Submission = {
   id: string;
   name: string;
@@ -33,9 +35,14 @@ export default function Home() {
   const [kind, setKind] = useState<Submission["type"]>("question");
   const [content, setContent] = useState("");
   const [submissions, setSubmissions] = useState<Submission[]>([]);
+  const [contentEntries, setContentEntries] = useState<ContentEntry[]>([]);
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState("");
+
+  useEffect(() => {
+    fetch("/api/content").then(async (response) => { if (!response.ok) throw new Error("تعذر تحميل المحتوى"); return response.json(); }).then((data) => setContentEntries(Array.isArray(data.content) ? data.content : [])).catch(() => {});
+  }, []);
 
   useEffect(() => {
     fetch("/api/submissions")
@@ -43,7 +50,7 @@ export default function Home() {
         if (!response.ok) throw new Error("تعذر تحميل المشاركات");
         return response.json();
       })
-      .then((data) => setSubmissions(Array.isArray(data.submissions) ? data.submissions : []))
+      .then((data) => { setSubmissions(Array.isArray(data.submissions) ? data.submissions : []); if (data.configured === false) setNotice("منطقة المشاركات جاهزة، ويتبقى ربط قاعدة بيانات المنصة لتفعيل الإرسال والنشر."); })
       .catch(() => setNotice("عرض المشاركات المنشورة غير متاح حالياً. يمكن إرسال مشاركة بعد إعداد قاعدة البيانات."))
       .finally(() => setLoading(false));
   }, []);
@@ -122,12 +129,14 @@ export default function Home() {
           {filteredAreas.map((area) => <Link href={`#${area.id}`} className="destination-card" key={area.id}><div className="destination-top"><span>{area.no} / 04</span><span className="destination-symbol">{area.symbol}</span></div><p className="destination-en">{area.english}</p><h3>{area.title}</h3><p className="destination-text">{area.description}</p><span className="destination-arrow">←</span></Link>)}
           {filteredAreas.length===0 && <p className="empty-state">لا توجد مساحة تطابق بحثك. جرّب كلمة أخرى.</p>}
         </div>
+        {contentEntries.some(item => item.section === "discovery") && <div className="live-discoveries"><h3>اكتشافات مَدار</h3>{contentEntries.filter(item => item.section === "discovery").map(item => <article key={item.id}><span>من مَدار</span><h4>{item.title}</h4><p>{item.summary}</p></article>)}</div>}
       </section>
 
       <section className="library-section" id="library">
         <div className="section-wrap">
           <div className="section-head"><div><p className="section-overline">THE MADAR LIBRARY</p><h2>المكتبة <em>الفكرية</em></h2></div><p>كتب ومشاريع ومواد للقراءة والتأمل.</p></div>
           <div className="library-feature"><div className="library-emblem">مَ<br />دار</div><div><span className="content-tag">المشروع الأول</span><h3>مساحة للكتب والأسئلة التي تتركها القراءة</h3><p>ستضم المكتبة الكتب والمشاريع الفكرية، مع مساحة خاصة لكل عمل تتيح للقارئ الانتقال من القراءة إلى السؤال والمناقشة.</p><Link href="#participate" className="text-link">ناقش فكرة قرأتها <span>↗</span></Link></div><span className="library-number">01</span></div>
+          {contentEntries.filter(item => item.section === "book").map(item => <article className="library-entry" key={item.id}><span className="content-tag">من المكتبة</span><h3>{item.title}</h3><p>{item.summary}</p>{item.body && <details><summary>تفاصيل العمل</summary><p>{item.body}</p></details>}<Link href="#participate" className="text-link">ناقش هذا العمل <span>↗</span></Link></article>)}
         </div>
       </section>
 
@@ -135,6 +144,7 @@ export default function Home() {
         <div className="section-wrap">
           <div className="section-head"><div><p className="section-overline">ESSAYS & THOUGHTS</p><h2>المقالات <em>والتأملات</em></h2></div><p>النصوص التي تفتح نقاشاً ولا تغلقه.</p></div>
           <article className="article-feature"><div className="article-meta"><span>النص الفكري الأول</span><span>قيد التجهيز للنشر</span></div><h3>الحقيقة والكذب</h3><p>ثنائية تبدو واضحة للوهلة الأولى، لكنها تفتح أسئلة عن المعرفة والاعتقاد واللغة وما نعدّه حقيقة.</p><Link href="#participate" className="gold-button">ابدأ نقاشاً حول الفكرة <span>←</span></Link></article>
+          {contentEntries.filter(item => item.section === "article").map(item => <article className="article-feature live-article" key={item.id}><div className="article-meta"><span>مقالة منشورة</span><span>{new Date(item.created_at).toLocaleDateString("ar")}</span></div><h3>{item.title}</h3><p>{item.summary}</p>{item.body && <details><summary>اقرأ النص</summary><p className="article-body">{item.body}</p></details>}<Link href="#participate" className="gold-button">ناقش المقالة <span>←</span></Link></article>)}
         </div>
       </section>
 
@@ -168,7 +178,7 @@ export default function Home() {
         <div className="founder-copy"><p className="section-overline">A NOTE FROM THE FOUNDER</p><p className="founder-kicker">عن المؤسس</p><h2>حمزة الفندي</h2><p className="founder-role">كاتب وباحث ومؤسس منصة مَدار</p><div className="founder-rule" /><p>أؤمن بأن المعرفة لا تبدأ حين نمتلك الإجابات، بل حين نمتلك الشجاعة لنسائلها. وأن العقل لا يبلغ نضجه بتكرار ما يعرف، وإنما بقدرته على مراجعة ما يظن أنه يعرف.</p><p>لا أرى في الاختلاف خصومةً بالضرورة، ولا في السؤال اعتراضاً دائماً؛ فقد يكون الاختلاف نافذةً نطل منها على ما لم نره، وقد يكون السؤال أكثر صدقاً من إجابة متعجلة.</p><p>ومن هذه الرؤية جاءت مَدار: مساحة لا تبحث عن عقل يكرر الأفكار، بل عن عقول تحاورها، وتختبرها، وتمنحها فرصة للنمو والتجدد.</p><span className="founder-signature">الفكرة لا تنتهي عند صاحبها.</span></div>
       </section>
 
-      <footer className="site-footer"><Link href="/" className="footer-wordmark">مَدار<span>.</span></Link><p>مساحة للفكر والحوار والمعرفة</p><div className="footer-bottom"><span>© 2026 مَدار — جميع الحقوق محفوظة</span><span>IDEAS HAVE THEIR OWN ORBITS</span></div></footer>
+      <footer className="site-footer"><Link href="/" className="footer-wordmark">مَدار<span>.</span></Link><p>مساحة للفكر والحوار والمعرفة</p><p><Link href="/admin" className="text-link">إدارة المنصة ↗</Link></p><div className="footer-bottom"><span>© 2026 مَدار — جميع الحقوق محفوظة</span><span>IDEAS HAVE THEIR OWN ORBITS</span></div></footer>
     </main>
   );
 }
