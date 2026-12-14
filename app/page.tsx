@@ -43,7 +43,7 @@ export default function Home() {
         if (!response.ok) throw new Error("تعذر تحميل المشاركات");
         return response.json();
       })
-      .then((data) => setSubmissions(Array.isArray(data.submissions) ? data.submissions : []))
+      .then((data) => { setSubmissions(Array.isArray(data.submissions) ? data.submissions : []); if (data.configured === false) setNotice("منطقة المشاركات جاهزة، ويتبقى ربط قاعدة بيانات المنصة لتفعيل الإرسال والنشر."); })
       .catch(() => setNotice("عرض المشاركات المنشورة غير متاح حالياً. يمكن إرسال مشاركة بعد إعداد قاعدة البيانات."))
       .finally(() => setLoading(false));
   }, []);
@@ -168,7 +168,7 @@ export default function Home() {
         <div className="founder-copy"><p className="section-overline">A NOTE FROM THE FOUNDER</p><p className="founder-kicker">عن المؤسس</p><h2>حمزة الفندي</h2><p className="founder-role">كاتب وباحث ومؤسس منصة مَدار</p><div className="founder-rule" /><p>أؤمن بأن المعرفة لا تبدأ حين نمتلك الإجابات، بل حين نمتلك الشجاعة لنسائلها. وأن العقل لا يبلغ نضجه بتكرار ما يعرف، وإنما بقدرته على مراجعة ما يظن أنه يعرف.</p><p>لا أرى في الاختلاف خصومةً بالضرورة، ولا في السؤال اعتراضاً دائماً؛ فقد يكون الاختلاف نافذةً نطل منها على ما لم نره، وقد يكون السؤال أكثر صدقاً من إجابة متعجلة.</p><p>ومن هذه الرؤية جاءت مَدار: مساحة لا تبحث عن عقل يكرر الأفكار، بل عن عقول تحاورها، وتختبرها، وتمنحها فرصة للنمو والتجدد.</p><span className="founder-signature">الفكرة لا تنتهي عند صاحبها.</span></div>
       </section>
 
-      <footer className="site-footer"><Link href="/" className="footer-wordmark">مَدار<span>.</span></Link><p>مساحة للفكر والحوار والمعرفة</p><div className="footer-bottom"><span>© 2026 مَدار — جميع الحقوق محفوظة</span><span>IDEAS HAVE THEIR OWN ORBITS</span></div></footer>
+      <footer className="site-footer"><Link href="/" className="footer-wordmark">مَدار<span>.</span></Link><p>مساحة للفكر والحوار والمعرفة</p><p><Link href="/admin" className="text-link">إدارة المنصة ↗</Link></p><div className="footer-bottom"><span>© 2026 مَدار — جميع الحقوق محفوظة</span><span>IDEAS HAVE THEIR OWN ORBITS</span></div></footer>
     </main>
   );
 }
