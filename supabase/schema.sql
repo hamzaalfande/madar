@@ -30,3 +30,29 @@ create policy "Anyone can read published submissions"
 
 -- Administrative reads and updates use SUPABASE_SERVICE_ROLE_KEY on the server only.
 -- Never expose the service-role key in a NEXT_PUBLIC_* variable or browser code.
+
+
+-- Editable public library, articles, and discovery entries.
+create table if not exists public.madar_content (
+  id uuid primary key default gen_random_uuid(),
+  section text not null check (section in ('article', 'book', 'discovery')),
+  title varchar(160) not null,
+  summary varchar(500) not null default '',
+  body varchar(20000) not null default '',
+  status text not null default 'draft' check (status in ('draft', 'published')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists madar_content_section_status_created_idx
+  on public.madar_content (section, status, created_at desc);
+
+alter table public.madar_content enable row level security;
+
+drop policy if exists "Anyone can read published Madar content" on public.madar_content;
+create policy "Anyone can read published Madar content"
+  on public.madar_content for select
+  to anon, authenticated
+  using (status = 'published');
+
+-- All content writes are performed by the authenticated server-side admin API.
