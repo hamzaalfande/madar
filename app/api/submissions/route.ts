@@ -28,12 +28,19 @@ export async function POST(request: NextRequest) {
   if (!supabase) {
     return NextResponse.json({ error: "قاعدة البيانات غير مربوطة بعد. يلزم إعداد متغيرات Supabase وتشغيل ملف إعداد قاعدة البيانات." }, { status: 503 });
   }
-  let body: { name?: string; type?: string; content?: string };
+  let body: unknown;
   try { body = await request.json(); } catch { return NextResponse.json({ error: "صيغة الطلب غير صالحة." }, { status: 400 }); }
-  const name = typeof body.name === "string" ? body.name.trim() : "";
-  const content = typeof body.content === "string" ? body.content.trim() : "";
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return NextResponse.json({ error: "بيانات المشاركة غير صالحة." }, { status: 400 });
+  }
+  const input = body as Record<string, unknown>;
+  const name = typeof input.name === "string" ? input.name.trim() : "";
+  const content = typeof input.content === "string" ? input.content.trim() : "";
   const allowed = ["comment", "question", "idea", "objection"];
-  const type = typeof body.type === "string" && allowed.includes(body.type) ? body.type : "question";
+  if (typeof input.type !== "string" || !allowed.includes(input.type)) {
+    return NextResponse.json({ error: "نوع المشاركة غير صالح." }, { status: 400 });
+  }
+  const type = input.type;
   if (name.length < 2 || name.length > 60 || content.length < 8 || content.length > 4000) {
     return NextResponse.json({ error: "تحقق من الاسم وطول المشاركة قبل الإرسال." }, { status: 400 });
   }
