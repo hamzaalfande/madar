@@ -10,7 +10,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || process.env.SUPABASE_ANON_KEY;
   if (!url || !key) notFound();
   const supabase = createClient(url, key, { auth: { persistSession: false } });
-  const { data } = await supabase.from("articles").select("title,excerpt,content,published_at").eq("slug", slug).eq("status", "published").maybeSingle();
+  const { data } = await supabase.from("articles").select("title,excerpt,category,content,published_at").eq("slug", slug).eq("status", "published").maybeSingle();
   if (!data) notFound();
-  return <main className="article-page"><Link href="/" className="admin-back">← العودة إلى مَدار</Link><article><p className="section-overline">MADAR / ESSAYS & THOUGHTS</p><h1>{data.title}</h1>{data.excerpt && <p className="article-page-excerpt">{data.excerpt}</p>}<div className="article-page-body">{data.content.split(/\n{2,}/).map((paragraph: string, index: number)=><p key={index}>{paragraph}</p>)}</div>{data.published_at && <time>{new Date(data.published_at).toLocaleDateString("ar-JO")}</time>}</article></main>;
+  return <main className="article-page"><Link href="/" className="admin-back">← العودة إلى مَدار</Link><article><p className="section-overline">MADAR / ESSAYS & THOUGHTS</p><span className="article-category-label">{data.category}</span><h1>{data.title}</h1>{data.excerpt && <p className="article-page-excerpt">{data.excerpt}</p>}<div className="article-page-body">{data.content.split(/\n{2,}/).map((paragraph: string, index: number)=><p key={index}>{paragraph}</p>)}</div>{data.published_at && <time>{new Date(data.published_at).toLocaleDateString("ar-JO")}</time>}</article></main>;
 }
