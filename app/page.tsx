@@ -3,7 +3,7 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
-type PublishedArticle = { id: string; title: string; slug: string; excerpt: string; published_at: string | null; };
+type PublishedArticle = { id: string; title: string; slug: string; excerpt: string; category: string; published_at: string | null; };
 
 type Submission = {
   id: string;
@@ -36,6 +36,8 @@ export default function Home() {
   const [content, setContent] = useState("");
   const [submissions, setSubmissions] = useState<Submission[]>([]);
   const [articles, setArticles] = useState<PublishedArticle[]>([]);
+  const [articleSearch, setArticleSearch] = useState("");
+  const [activeArticleCategory, setActiveArticleCategory] = useState("الكل");
   const [databaseConfigured, setDatabaseConfigured] = useState<boolean | null>(null);
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
@@ -61,6 +63,17 @@ export default function Home() {
       })
       .finally(() => setLoading(false));
   }, []);
+
+  const articleCategories = useMemo(() => Array.from(new Set(articles.map((article) => article.category).filter(Boolean))).sort((a,b) => a.localeCompare(b, "ar")), [articles]);
+  const filteredArticles = useMemo(() => {
+    const term = articleSearch.trim().toLocaleLowerCase("ar");
+    return articles.filter((article) => {
+      const matchesTerm = !term || (article.title + " " + article.excerpt + " " + article.category).toLocaleLowerCase("ar").includes(term);
+      const matchesCategory = activeArticleCategory === "الكل" || article.category === activeArticleCategory;
+      return matchesTerm && matchesCategory;
+    });
+  }, [articles, articleSearch, activeArticleCategory]);
+  const articleBrowsing = articleSearch.trim().length > 0 || activeArticleCategory !== "الكل";
 
   const filteredAreas = useMemo(() => {
     const normalized = query.trim();
@@ -148,7 +161,11 @@ export default function Home() {
       <section className="articles-section" id="articles">
         <div className="section-wrap">
           <div className="section-head"><div><p className="section-overline">ESSAYS & THOUGHTS</p><h2>المقالات <em>والتأملات</em></h2></div><p>النصوص التي تفتح نقاشاً ولا تغلقه.</p></div>
-          {articles.length === 0 ? <article className="article-feature"><div className="article-meta"><span>المقالات الفكرية</span><span>قريباً</span></div><h3>النصوص القادمة</h3><p>ستظهر هنا المقالات التي يختار المؤسس نشرها، لتكون مساحة للقراءة والتأمل والحوار.</p></article> : <div className="published-articles-grid">{articles.map((article) => <article className="article-feature published-article-card" key={article.id}><div className="article-meta"><span>مقال فكري</span><span>{article.published_at ? new Date(article.published_at).toLocaleDateString("ar-JO") : "مَدار"}</span></div><h3>{article.title}</h3><p>{article.excerpt}</p><Link href={`/articles/${article.slug}`} className="gold-button">اقرأ المقال <span>←</span></Link></article>)}</div>}
+          <div className="article-search-area">
+            <label className="article-search-box"><span aria-hidden="true">⌕</span><input type="search" value={articleSearch} onChange={(event) => setArticleSearch(event.target.value)} placeholder="ابحث عن مقال أو فكرة..." aria-label="ابحث في المقالات" /><button type="button" onClick={() => setArticleSearch("")} aria-label="مسح البحث" hidden={!articleSearch}>×</button></label>
+            <div className="article-topics"><span className="article-topics-label">تصفّح الموضوعات</span><div className="article-topic-list"><button type="button" className={activeArticleCategory==="الكل"?"article-topic active":"article-topic"} onClick={()=>setActiveArticleCategory("الكل")}>كل الموضوعات</button>{articleCategories.map((category)=><button type="button" key={category} className={activeArticleCategory===category?"article-topic active":"article-topic"} onClick={()=>setActiveArticleCategory(category)}>{category}</button>)}</div></div>
+          </div>
+          {articleBrowsing ? <div className="published-articles-grid">{filteredArticles.map((article) => <article className="article-feature published-article-card" key={article.id}><div className="article-meta"><span>{article.category || "مقال فكري"}</span><span>{article.published_at ? new Date(article.published_at).toLocaleDateString("ar-JO") : "مَدار"}</span></div><h3>{article.title}</h3><p>{article.excerpt}</p><Link href={`/articles/${article.slug}`} className="gold-button">اقرأ المقال <span>←</span></Link></article>)}{filteredArticles.length===0&&<p className="empty-state">لا توجد مقالات منشورة تطابق بحثك أو الموضوع المختار.</p>}</div> : <p className="article-browse-hint">{articles.length ? "اختر موضوعاً أو اكتب كلمة للعثور على مقال. " + articles.length + " نصوص منشورة في الأرشيف." : "ستظهر الموضوعات هنا تلقائياً بعد نشر المقالات من لوحة المؤسس."}</p>}
         </div>
       </section>
 
