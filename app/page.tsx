@@ -35,6 +35,8 @@ export default function Home() {
   const [kind, setKind] = useState<Submission["type"]>("question");
   const [content, setContent] = useState("");
   const [submissions, setSubmissions] = useState<Submission[]>([]);
+  const [readerSearch, setReaderSearch] = useState("");
+  const [activeReaderType, setActiveReaderType] = useState("الكل");
   const [articles, setArticles] = useState<PublishedArticle[]>([]);
   const [articleSearch, setArticleSearch] = useState("");
   const [activeArticleCategory, setActiveArticleCategory] = useState("الكل");
@@ -74,6 +76,18 @@ export default function Home() {
     });
   }, [articles, articleSearch, activeArticleCategory]);
   const articleBrowsing = articleSearch.trim().length > 0 || activeArticleCategory !== "الكل";
+
+  const readerTopics = useMemo(() => Array.from(new Set(submissions.map((item) => item.type))), [submissions]);
+  const filteredSubmissions = useMemo(() => {
+    const term = readerSearch.trim().toLocaleLowerCase("ar");
+    return submissions.filter((item) => {
+      const typeLabel = types.find((type) => type.value === item.type)?.label || "";
+      const matchesTerm = !term || (item.name + " " + item.content + " " + (item.reply || "") + " " + typeLabel).toLocaleLowerCase("ar").includes(term);
+      const matchesType = activeReaderType === "الكل" || item.type === activeReaderType;
+      return matchesTerm && matchesType;
+    });
+  }, [submissions, readerSearch, activeReaderType]);
+  const readerBrowsing = readerSearch.trim().length > 0 || activeReaderType !== "الكل";
 
   const filteredAreas = useMemo(() => {
     const normalized = query.trim();
@@ -180,7 +194,7 @@ export default function Home() {
         <p className="section-overline">A THOUGHTFUL COMMUNITY</p><h2>لكل قارئٍ <em>صوت.</em><br />ولكل فكرةٍ مدار.</h2><p>المعرفة حوارٌ يتسع بالجميع.</p>
         <div className="published-community"><div className="community-heading"><h3>من مجلس القراء</h3><span>{submissions.length} مشاركة منشورة</span></div>
           <p className="community-status" role="status">{loading ? "يجري التحقق من اتصال قاعدة البيانات…" : databaseConfigured ? "الاتصال متاح؛ المشاركات لا تظهر إلا بعد مراجعتها ونشرها." : "عرض المشاركات واستقبالها متوقف مؤقتاً إلى حين إكمال إعداد قاعدة البيانات."}</p>
-          {loading ? <p className="empty-state">جارٍ تحميل المشاركات…</p> : submissions.length===0 ? <p className="empty-state">لم تُنشر مشاركات بعد. كن أول من يفتح باب الحوار.</p> : submissions.map((item)=><article className="reader-post" key={item.id}><div className="reader-post-head"><strong>{item.name}</strong><span>{types.find((t)=>t.value===item.type)?.label || "مشاركة"}</span><time>{new Date(item.created_at).toLocaleDateString("ar")}</time></div><p>{item.content}</p>{item.reply && <div className="author-reply"><strong>ردّ مَدار</strong><p>{item.reply}</p></div>}</article>)}
+          {loading ? <p className="empty-state">جارٍ تحميل المشاركات…</p> : submissions.length===0 ? <p className="empty-state">لم تُنشر مشاركات بعد. كن أول من يفتح باب الحوار.</p> : <><div className="article-search-area community-search-area"><label className="article-search-box"><span aria-hidden="true">⌕</span><input type="search" value={readerSearch} onChange={(event)=>setReaderSearch(event.target.value)} placeholder="ابحث في مشاركات القراء..." aria-label="ابحث في مشاركات القراء"/><button type="button" onClick={()=>setReaderSearch("")} aria-label="مسح البحث" hidden={!readerSearch}>×</button></label><div className="article-topics"><span className="article-topics-label">أنواع المشاركات</span><div className="article-topic-list"><button type="button" className={activeReaderType==="الكل"?"article-topic active":"article-topic"} onClick={()=>setActiveReaderType("الكل")}>كل المشاركات</button>{readerTopics.map((topic)=><button type="button" key={topic} className={activeReaderType===topic?"article-topic active":"article-topic"} onClick={()=>setActiveReaderType(topic)}>{types.find((type)=>type.value===topic)?.label||topic}</button>)}</div></div></div>{readerBrowsing ? filteredSubmissions.map((item)=><article className="reader-post" key={item.id}><div className="reader-post-head"><strong>{item.name}</strong><span>{types.find((t)=>t.value===item.type)?.label || "مشاركة"}</span><time>{new Date(item.created_at).toLocaleDateString("ar")}</time></div><p>{item.content}</p>{item.reply && <div className="author-reply"><strong>ردّ مَدار</strong><p>{item.reply}</p></div>}</article>) : <p className="article-browse-hint">اختر نوع مشاركة أو ابحث عن كلمة لقراءة ما نشره القراء. توجد {submissions.length} مشاركات منشورة.</p>}{readerBrowsing&&filteredSubmissions.length===0&&<p className="empty-state">لا توجد مشاركات تطابق البحث أو النوع المختار.</p>}</>}
         </div>
       </section>
 
