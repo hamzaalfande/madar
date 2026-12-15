@@ -42,6 +42,7 @@ export default function Home() {
   const [notice, setNotice] = useState("");
 
   useEffect(() => {
+    fetch("/api/articles").then((response) => response.ok ? response.json() : Promise.reject()).then((data) => setArticles(Array.isArray(data.articles) ? data.articles : [])).catch(() => setArticles([]));
     fetch("/api/submissions")
       .then(async (response) => {
         if (!response.ok) throw new Error("تعذر تحميل المشاركات");
