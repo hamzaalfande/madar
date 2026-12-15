@@ -46,9 +46,10 @@ export async function PATCH(request: NextRequest) {
   const title = typeof body.title === "string" ? body.title.trim() : "";
   const slug = typeof body.slug === "string" ? body.slug.trim().toLowerCase() : "";
   const excerpt = typeof body.excerpt === "string" ? body.excerpt.trim() : "";
+  const category = typeof body.category === "string" ? body.category.trim() : "";
   const content = typeof body.content === "string" ? body.content.trim() : "";
   const status = body.status === "published" ? "published" : "draft";
-  if (!id || title.length < 3 || title.length > 180 || !/^[a-z0-9-]{2,180}$/.test(slug) || excerpt.length > 500 || content.length < 1 || content.length > 30000) return NextResponse.json({ error: "تحقق من بيانات المقال." }, { status: 400 });
+  if (!id || title.length < 3 || title.length > 180 || !/^[a-z0-9-]{2,180}$/.test(slug) || excerpt.length > 500 || category.length < 2 || category.length > 60 || content.length < 1 || content.length > 30000) return NextResponse.json({ error: "تحقق من بيانات المقال." }, { status: 400 });
   const { error } = await supabase.from("articles").update({ title, slug, excerpt, category, content, status, published_at: status === "published" ? new Date().toISOString() : null, updated_at: new Date().toISOString() }).eq("id", id);
   if (error) return NextResponse.json({ error: "تعذر تحديث المقال. تحقق من عدم تكرار الرابط." }, { status: 503 });
   return NextResponse.json({ ok: true });
