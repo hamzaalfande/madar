@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 
 type Submission = { id:string; name:string; type:string; content:string; reply:string|null; status:string; created_at:string };
@@ -30,7 +30,7 @@ export default function AdminDashboard() {
     await load();setMessage("تم حفظ قرار المراجعة والرد.");
   }
   function editArticle(article:Article){setForm({...article,status:article.status});window.scrollTo({top:0,behavior:"smooth"});}
-  async function saveArticle(event:React.FormEvent<HTMLFormElement>){
+  async function saveArticle(event:FormEvent<HTMLFormElement>){
     event.preventDefault();setBusy(true);setMessage("");
     const response=await fetch("/api/articles",{method:form.id?"PATCH":"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(form)});
     const data=await response.json();setBusy(false);
