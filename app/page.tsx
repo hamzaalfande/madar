@@ -3,6 +3,8 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
+type PublishedArticle = { id: string; title: string; slug: string; excerpt: string; published_at: string | null; };
+
 type Submission = {
   id: string;
   name: string;
@@ -33,6 +35,7 @@ export default function Home() {
   const [kind, setKind] = useState<Submission["type"]>("question");
   const [content, setContent] = useState("");
   const [submissions, setSubmissions] = useState<Submission[]>([]);
+  const [articles, setArticles] = useState<PublishedArticle[]>([]);
   const [databaseConfigured, setDatabaseConfigured] = useState<boolean | null>(null);
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
@@ -144,7 +147,7 @@ export default function Home() {
       <section className="articles-section" id="articles">
         <div className="section-wrap">
           <div className="section-head"><div><p className="section-overline">ESSAYS & THOUGHTS</p><h2>المقالات <em>والتأملات</em></h2></div><p>النصوص التي تفتح نقاشاً ولا تغلقه.</p></div>
-          <article className="article-feature"><div className="article-meta"><span>النص الفكري الأول</span><span>قيد التجهيز للنشر</span></div><h3>الحقيقة والكذب</h3><p>ثنائية تبدو واضحة للوهلة الأولى، لكنها تفتح أسئلة عن المعرفة والاعتقاد واللغة وما نعدّه حقيقة.</p><Link href="#participate" className="gold-button">ابدأ نقاشاً حول الفكرة <span>←</span></Link></article>
+          {articles.length === 0 ? <article className="article-feature"><div className="article-meta"><span>المقالات الفكرية</span><span>قريباً</span></div><h3>النصوص القادمة</h3><p>ستظهر هنا المقالات التي يختار المؤسس نشرها، لتكون مساحة للقراءة والتأمل والحوار.</p></article> : <div className="published-articles-grid">{articles.map((article) => <article className="article-feature published-article-card" key={article.id}><div className="article-meta"><span>مقال فكري</span><span>{article.published_at ? new Date(article.published_at).toLocaleDateString("ar-JO") : "مَدار"}</span></div><h3>{article.title}</h3><p>{article.excerpt}</p><Link href={`/articles/${article.slug}`} className="gold-button">اقرأ المقال <span>←</span></Link></article>)}</div>}
         </div>
       </section>
 
