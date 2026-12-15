@@ -3,6 +3,8 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 
+type PublishedArticle = { id: string; title: string; slug: string; excerpt: string; category: string; published_at: string | null; };
+
 type Submission = {
   id: string;
   name: string;
@@ -33,12 +35,18 @@ export default function Home() {
   const [kind, setKind] = useState<Submission["type"]>("question");
   const [content, setContent] = useState("");
   const [submissions, setSubmissions] = useState<Submission[]>([]);
+  const [readerSearch, setReaderSearch] = useState("");
+  const [activeReaderType, setActiveReaderType] = useState("الكل");
+  const [articles, setArticles] = useState<PublishedArticle[]>([]);
+  const [articleSearch, setArticleSearch] = useState("");
+  const [activeArticleCategory, setActiveArticleCategory] = useState("الكل");
   const [databaseConfigured, setDatabaseConfigured] = useState<boolean | null>(null);
   const [loading, setLoading] = useState(true);
   const [sending, setSending] = useState(false);
   const [notice, setNotice] = useState("");
 
   useEffect(() => {
+    fetch("/api/articles").then((response) => response.ok ? response.json() : Promise.reject()).then((data) => setArticles(Array.isArray(data.articles) ? data.articles : [])).catch(() => setArticles([]));
     fetch("/api/submissions")
       .then(async (response) => {
         if (!response.ok) throw new Error("تعذر تحميل المشاركات");
@@ -57,6 +65,29 @@ export default function Home() {
       })
       .finally(() => setLoading(false));
   }, []);
+
+  const articleCategories = useMemo(() => Array.from(new Set(articles.map((article) => article.category).filter(Boolean))).sort((a,b) => a.localeCompare(b, "ar")), [articles]);
+  const filteredArticles = useMemo(() => {
+    const term = articleSearch.trim().toLocaleLowerCase("ar");
+    return articles.filter((article) => {
+      const matchesTerm = !term || (article.title + " " + article.excerpt + " " + article.category).toLocaleLowerCase("ar").includes(term);
+      const matchesCategory = activeArticleCategory === "الكل" || article.category === activeArticleCategory;
+      return matchesTerm && matchesCategory;
+    });
+  }, [articles, articleSearch, activeArticleCategory]);
+  const articleBrowsing = articleSearch.trim().length > 0 || activeArticleCategory !== "الكل";
+
+  const readerTopics = useMemo(() => Array.from(new Set(submissions.map((item) => item.type))), [submissions]);
+  const filteredSubmissions = useMemo(() => {
+    const term = readerSearch.trim().toLocaleLowerCase("ar");
+    return submissions.filter((item) => {
+      const typeLabel = types.find((type) => type.value === item.type)?.label || "";
+      const matchesTerm = !term || (item.name + " " + item.content + " " + (item.reply || "") + " " + typeLabel).toLocaleLowerCase("ar").includes(term);
+      const matchesType = activeReaderType === "الكل" || item.type === activeReaderType;
+      return matchesTerm && matchesType;
+    });
+  }, [submissions, readerSearch, activeReaderType]);
+  const readerBrowsing = readerSearch.trim().length > 0 || activeReaderType !== "الكل";
 
   const filteredAreas = useMemo(() => {
     const normalized = query.trim();
@@ -144,7 +175,11 @@ export default function Home() {
       <section className="articles-section" id="articles">
         <div className="section-wrap">
           <div className="section-head"><div><p className="section-overline">ESSAYS & THOUGHTS</p><h2>المقالات <em>والتأملات</em></h2></div><p>النصوص التي تفتح نقاشاً ولا تغلقه.</p></div>
-          <article className="article-feature"><div className="article-meta"><span>النص الفكري الأول</span><span>قيد التجهيز للنشر</span></div><h3>الحقيقة والكذب</h3><p>ثنائية تبدو واضحة للوهلة الأولى، لكنها تفتح أسئلة عن المعرفة والاعتقاد واللغة وما نعدّه حقيقة.</p><Link href="#participate" className="gold-button">ابدأ نقاشاً حول الفكرة <span>←</span></Link></article>
+          <div className="article-search-area">
+            <label className="article-search-box"><span aria-hidden="true">⌕</span><input type="search" value={articleSearch} onChange={(event) => setArticleSearch(event.target.value)} placeholder="ابحث عن مقال أو فكرة..." aria-label="ابحث في المقالات" /><button type="button" onClick={() => setArticleSearch("")} aria-label="مسح البحث" hidden={!articleSearch}>×</button></label>
+            <div className="article-topics"><span className="article-topics-label">تصفّح الموضوعات</span><div className="article-topic-list"><button type="button" className={activeArticleCategory==="الكل"?"article-topic active":"article-topic"} onClick={()=>setActiveArticleCategory("الكل")}>كل الموضوعات</button>{articleCategories.map((category)=><button type="button" key={category} className={activeArticleCategory===category?"article-topic active":"article-topic"} onClick={()=>setActiveArticleCategory(category)}>{category}</button>)}</div></div>
+          </div>
+          {articleBrowsing ? <div className="published-articles-grid">{filteredArticles.map((article) => <article className="article-feature published-article-card" key={article.id}><div className="article-meta"><span>{article.category || "مقال فكري"}</span><span>{article.published_at ? new Date(article.published_at).toLocaleDateString("ar-JO") : "مَدار"}</span></div><h3>{article.title}</h3><p>{article.excerpt}</p><Link href={`/articles/${article.slug}`} className="gold-button">اقرأ المقال <span>←</span></Link></article>)}{filteredArticles.length===0&&<p className="empty-state">لا توجد مقالات منشورة تطابق بحثك أو الموضوع المختار.</p>}</div> : <p className="article-browse-hint">{articles.length ? "اختر موضوعاً أو اكتب كلمة للعثور على مقال. " + articles.length + " نصوص منشورة في الأرشيف." : "ستظهر الموضوعات هنا تلقائياً بعد نشر المقالات من لوحة المؤسس."}</p>}
         </div>
       </section>
 
@@ -159,7 +194,7 @@ export default function Home() {
         <p className="section-overline">A THOUGHTFUL COMMUNITY</p><h2>لكل قارئٍ <em>صوت.</em><br />ولكل فكرةٍ مدار.</h2><p>المعرفة حوارٌ يتسع بالجميع.</p>
         <div className="published-community"><div className="community-heading"><h3>من مجلس القراء</h3><span>{submissions.length} مشاركة منشورة</span></div>
           <p className="community-status" role="status">{loading ? "يجري التحقق من اتصال قاعدة البيانات…" : databaseConfigured ? "الاتصال متاح؛ المشاركات لا تظهر إلا بعد مراجعتها ونشرها." : "عرض المشاركات واستقبالها متوقف مؤقتاً إلى حين إكمال إعداد قاعدة البيانات."}</p>
-          {loading ? <p className="empty-state">جارٍ تحميل المشاركات…</p> : submissions.length===0 ? <p className="empty-state">لم تُنشر مشاركات بعد. كن أول من يفتح باب الحوار.</p> : submissions.map((item)=><article className="reader-post" key={item.id}><div className="reader-post-head"><strong>{item.name}</strong><span>{types.find((t)=>t.value===item.type)?.label || "مشاركة"}</span><time>{new Date(item.created_at).toLocaleDateString("ar")}</time></div><p>{item.content}</p>{item.reply && <div className="author-reply"><strong>ردّ مَدار</strong><p>{item.reply}</p></div>}</article>)}
+          {loading ? <p className="empty-state">جارٍ تحميل المشاركات…</p> : submissions.length===0 ? <p className="empty-state">لم تُنشر مشاركات بعد. كن أول من يفتح باب الحوار.</p> : <><div className="article-search-area community-search-area"><label className="article-search-box"><span aria-hidden="true">⌕</span><input type="search" value={readerSearch} onChange={(event)=>setReaderSearch(event.target.value)} placeholder="ابحث في مشاركات القراء..." aria-label="ابحث في مشاركات القراء"/><button type="button" onClick={()=>setReaderSearch("")} aria-label="مسح البحث" hidden={!readerSearch}>×</button></label><div className="article-topics"><span className="article-topics-label">أنواع المشاركات</span><div className="article-topic-list"><button type="button" className={activeReaderType==="الكل"?"article-topic active":"article-topic"} onClick={()=>setActiveReaderType("الكل")}>كل المشاركات</button>{readerTopics.map((topic)=><button type="button" key={topic} className={activeReaderType===topic?"article-topic active":"article-topic"} onClick={()=>setActiveReaderType(topic)}>{types.find((type)=>type.value===topic)?.label||topic}</button>)}</div></div></div>{readerBrowsing ? filteredSubmissions.map((item)=><article className="reader-post" key={item.id}><div className="reader-post-head"><strong>{item.name}</strong><span>{types.find((t)=>t.value===item.type)?.label || "مشاركة"}</span><time>{new Date(item.created_at).toLocaleDateString("ar")}</time></div><p>{item.content}</p>{item.reply && <div className="author-reply"><strong>ردّ مَدار</strong><p>{item.reply}</p></div>}</article>) : <p className="article-browse-hint">اختر نوع مشاركة أو ابحث عن كلمة لقراءة ما نشره القراء. توجد {submissions.length} مشاركات منشورة.</p>}{readerBrowsing&&filteredSubmissions.length===0&&<p className="empty-state">لا توجد مشاركات تطابق البحث أو النوع المختار.</p>}</>}
         </div>
       </section>
 
