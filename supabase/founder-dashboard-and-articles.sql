@@ -20,12 +20,15 @@ create table if not exists public.articles (
   title text not null check (char_length(title) between 3 and 180),
   slug text not null unique check (slug ~ '^[a-z0-9-]{2,180}$'),
   excerpt text not null default '' check (char_length(excerpt) <= 500),
+  category text not null default 'عام' check (char_length(category) between 2 and 60),
   content text not null check (char_length(content) between 1 and 30000),
   status text not null default 'draft' check (status in ('draft','published')),
   published_at timestamptz,
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
 );
+
+alter table public.articles add column if not exists category text not null default 'عام' check (char_length(category) between 2 and 60);
 
 create index if not exists articles_published_at_idx on public.articles (published_at desc) where status = 'published';
 alter table public.articles enable row level security;
