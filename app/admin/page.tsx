@@ -13,11 +13,13 @@ export default function AdminDashboard() {
   const [replies,setReplies]=useState<Record<string,string>>({});
   const [form,setForm]=useState({id:"",title:"",slug:"",excerpt:"",category:"",content:"",status:"draft"});
   const [message,setMessage]=useState("جارٍ تحميل لوحة المؤسس…");
+  const [visitorTotal,setVisitorTotal]=useState<number|null>(null);
   const [busy,setBusy]=useState(false);
   async function load() {
-    const [s,a]=await Promise.all([fetch("/api/admin/submissions"),fetch("/api/admin/articles")]);
+    const [s,a,v]=await Promise.all([fetch("/api/admin/submissions"),fetch("/api/admin/articles"),fetch("/api/admin/stats",{cache:"no-store"})]);
     if(s.status===401||a.status===401){window.location.href="/admin/login";return;}
-    const sd=await s.json(), ad=await a.json();
+    const sd=await s.json(), ad=await a.json(), vd=await v.json();
+    if(v.ok && Number.isSafeInteger(vd.totalVisitors)) setVisitorTotal(vd.totalVisitors);
     if(!s.ok||!a.ok){setMessage(sd.error||ad.error||"تعذر تحميل البيانات. شغّل تحديث قاعدة البيانات أولاً.");return;}
     setSubmissions(sd.submissions||[]);setArticles(ad.articles||[]);setMessage("");
   }
@@ -46,6 +48,7 @@ export default function AdminDashboard() {
     await fetch("/api/admin/logout",{method:"POST"});window.location.href="/admin/login";
   }
   return <main className="admin-shell"><header className="admin-header"><div><p className="section-overline">MADAR / FOUNDER DESK</p><h1>لوحة المؤسس</h1><p>إدارة مشاركات القراء والمقالات المنشورة.</p></div><div className="admin-actions"><Link href="/" className="admin-back">عرض الموقع ↗</Link><button onClick={signOut} className="admin-secondary">تسجيل الخروج</button></div></header>
+    {visitorTotal!==null&&<section className="visitor-admin-panel" aria-label="إجمالي زوار مَدار"><div><span className="visitor-admin-kicker">MADAR / VISITOR ARCHIVE</span><h2>أثر مَدار في العقول</h2><p>إجمالي الزوار الفريدين منذ بدء العدّ</p></div><strong dir="ltr">{visitorTotal.toLocaleString("en-US")}</strong><span className="visitor-admin-seal" aria-hidden="true">✳</span></section>}
     {message&&<p className="admin-message" role="status">{message}</p>}
     <section className="admin-panel"><div className="admin-panel-head"><h2>مجلس القراء</h2><span>{submissions.filter(x=>x.status==="pending").length} بانتظار المراجعة</span></div>
       {submissions.length===0?<p className="admin-muted">لا توجد مشاركات حالياً.</p>:submissions.map(item=><article className="admin-submission" key={item.id}><div className="admin-submission-meta"><strong>{item.name}</strong><span>{kindLabels[item.type]||item.type}</span><span>{item.status==="pending"?"قيد المراجعة":item.status==="published"?"منشورة":"مرفوضة"}</span><time>{new Date(item.created_at).toLocaleDateString("ar-JO")}</time></div><p>{item.content}</p><label htmlFor={"reply-"+item.id}>رد المؤسس (اختياري)</label><textarea id={"reply-"+item.id} rows={3} value={replies[item.id]??item.reply??""} onChange={e=>setReplies(old=>({...old,[item.id]:e.target.value}))}/><div className="admin-actions"><button disabled={busy} onClick={()=>updateSubmission(item,"published")} className="admin-primary">نشر / حفظ الرد</button><button disabled={busy} onClick={()=>updateSubmission(item,"rejected")} className="admin-secondary">رفض</button><button disabled={busy} onClick={()=>updateSubmission(item,"pending")} className="admin-secondary">إعادة للمراجعة</button></div></article>)}
