@@ -240,3 +240,24 @@ a{color:inherit;text-decoration:none}
 .article-browse-hint{max-width:820px;margin:0 auto;padding:15px 0;color:#8f887c;font-size:12px}
 .article-category-label{display:inline-block;margin:0 0 12px;padding:4px 12px;border:1px solid rgba(198,164,106,.4);color:#9c7b48;font-size:11px}
 @media(max-width:650px){.article-topics{display:block}.article-topics-label{display:block;margin-bottom:8px}.article-search-box{padding:10px 13px}}
+
+
+/* Visitor counters: understated on the public page, editorial feature in the founder desk */
+.visitor-margin{display:inline-flex;align-items:center;gap:7px;direction:ltr;color:#9a8c73;font:10px "Playfair Display",serif;letter-spacing:.8px;white-space:nowrap;opacity:.82}
+.visitor-margin>span:first-child{font-family:Arial,sans-serif;font-size:9px;color:#c6a46a}
+.visitor-stat-card{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:210px;padding:30px 24px;overflow:hidden;text-align:center;background:radial-gradient(circle at 50% 0%,rgba(198,164,106,.16),transparent 62%),#171613;border:1px solid rgba(198,164,106,.55);color:#eee5d6}
+.visitor-stat-card:before,.visitor-stat-card:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(198,164,106,.15);border-radius:50%;pointer-events:none}
+.visitor-stat-card:before{transform:scaleX(1.55) rotate(35deg)}
+.visitor-stat-card:after{transform:scaleX(1.55) rotate(-35deg)}
+.visitor-stat-orbit{color:#c6a46a;font-size:24px;line-height:1}
+.visitor-stat-label{font-size:12px;color:#d7c49f}
+.visitor-stat-number{font:600 clamp(38px,6vw,58px) "Playfair Display",serif;line-height:1.2;color:#e0c58f;letter-spacing:2px}
+.visitor-stat-caption{font-size:12px;color:#c9c0b1}
+.visitor-stat-foot{margin-top:8px;font:9px "Playfair Display",serif;letter-spacing:3px;color:#8e7955;direction:ltr}
+.visitor-admin-panel{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;overflow:hidden;margin:28px 0;padding:30px 34px;background:radial-gradient(circle at 8% 50%,rgba(198,164,106,.18),transparent 35%),linear-gradient(120deg,#171613,#252016);border:1px solid rgba(198,164,106,.65);color:#eee5d6}
+.visitor-admin-panel h2{margin:7px 0 2px;font-size:22px;color:#ead8b5}
+.visitor-admin-panel p{margin:0;color:#b5aa97;font-size:12px}
+.visitor-admin-kicker{font:9px "Playfair Display",serif;letter-spacing:2px;color:#b18e53;direction:ltr}
+.visitor-admin-panel>strong{font:600 clamp(40px,7vw,64px) "Playfair Display",serif;color:#e0c58f;letter-spacing:2px;direction:ltr;z-index:1}
+.visitor-admin-seal{position:absolute;left:38%;top:50%;transform:translate(-50%,-50%);font-size:145px;color:rgba(198,164,106,.07);pointer-events:none}
+@media(max-width:650px){.visitor-margin{font-size:9px;gap:5px}.topline{gap:10px}.visitor-admin-panel{padding:22px 18px;gap:12px}.visitor-admin-panel h2{font-size:17px}.visitor-admin-panel>strong{font-size:38px}.visitor-admin-seal{left:48%}}
