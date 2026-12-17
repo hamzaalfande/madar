@@ -129,7 +129,7 @@ export default function Home() {
     <main className="site-shell">
       <div className="topline"><span>منصة مستقلة للفكر والحوار</span><span className="topline-mark">MADAR — IDEAS IN ORBIT</span><VisitorCounter /></div>
       <header className="site-header">
-        <Link href="/" className="wordmark" aria-label="مَدار - الرئيسية"><span className="wordmark-ar">مَدار<span>.</span></span><span className="wordmark-en">MADAR / IDEAS IN ORBIT</span></Link>
+        <Link href="/" className="wordmark" aria-label="مَدار - الرئيسية"><img src="/madar-mark.svg" alt="" className="brand-mark" /><span className="wordmark-copy"><span className="wordmark-ar">مَدار</span><span className="wordmark-en">MADAR / IDEAS IN ORBIT</span></span></Link>
         <nav className="main-nav" aria-label="القائمة الرئيسية">
           <Link className="active" href="#home">الرئيسية</Link><Link href="#discover">الاكتشاف</Link><Link href="#library">المكتبة</Link><Link href="#articles">المقالات</Link><Link href="#dialogues">الحوار</Link><Link href="#community">المجتمع</Link>
         </nav>
@@ -145,13 +145,13 @@ export default function Home() {
           <p className="hero-lead">ليست مَدار مكتبةً للقراءة فحسب؛ إنها مساحة تلتقي فيها الأفكار، وتُختبر فيها الآراء، ويجد السؤال فيها من يصغي إليه.</p>
           <div className="hero-links"><Link href="#discover" className="gold-button">اكتشف مَدار <span>←</span></Link><Link href="#about" className="text-link">حكاية المنصة <span>↗</span></Link></div>
         </div>
-        <div className="hero-index"><span>01</span><i /><span>الفكرة هي البداية</span></div><div className="hero-corner">مَدار<br /><span>للفكر والحوار</span></div>
+        <div className="hero-index"><span>01</span><i /><span>الفكرة هي البداية</span></div><div className="hero-corner"><img src="/madar-mark.svg" alt="" /><span><strong>مَدار</strong><small>للفكر والحوار</small></span></div>
       </section>
 
       <section className="manifesto" id="about">
         <div className="manifesto-label"><span className="small-star">✳</span> رؤيتنا</div>
         <div className="manifesto-copy"><p className="section-overline">BEYOND THE OBVIOUS</p><h2>لا نبحث عن إجابات<br />جاهزة، بل عن <em>أسئلة</em><br />تستحق أن تُعاش.</h2><p className="manifesto-text">نؤمن أن الفكرة لا تنضج في العزلة، وأن الحوار ليس سباقاً إلى الانتصار. في مَدار نقرأ لنفهم، ونسأل لنقترب، ونختلف كي نرى المشهد من زوايا أوسع.</p></div>
-        <div className="manifesto-aside"><span>م</span><p>كل فكرة<br />لها مدار.</p><i>✳</i></div>
+        <div className="manifesto-aside"><img src="/madar-mark.svg" alt="" /><p>كل فكرة<br />لها مدار.</p><i>✳</i></div>
       </section>
 
       <section className="discover section-wrap" id="discover">
@@ -169,7 +169,7 @@ export default function Home() {
       <section className="library-section" id="library">
         <div className="section-wrap">
           <div className="section-head"><div><p className="section-overline">THE MADAR LIBRARY</p><h2>المكتبة <em>الفكرية</em></h2></div><p>كتب ومشاريع ومواد للقراءة والتأمل.</p></div>
-          <div className="library-feature"><div className="library-emblem">مَ<br />دار</div><div><span className="content-tag">المشروع الأول</span><h3>مساحة للكتب والأسئلة التي تتركها القراءة</h3><p>ستضم المكتبة الكتب والمشاريع الفكرية، مع مساحة خاصة لكل عمل تتيح للقارئ الانتقال من القراءة إلى السؤال والمناقشة.</p><Link href="#participate" className="text-link">ناقش فكرة قرأتها <span>↗</span></Link></div><span className="library-number">01</span></div>
+          <div className="library-feature"><div className="library-emblem"><img src="/madar-mark.svg" alt="" /></div><div><span className="content-tag">المشروع الأول</span><h3>مساحة للكتب والأسئلة التي تتركها القراءة</h3><p>ستضم المكتبة الكتب والمشاريع الفكرية، مع مساحة خاصة لكل عمل تتيح للقارئ الانتقال من القراءة إلى السؤال والمناقشة.</p><Link href="#participate" className="text-link">ناقش فكرة قرأتها <span>↗</span></Link></div><span className="library-number">01</span></div>
         </div>
       </section>
 
@@ -215,7 +215,7 @@ export default function Home() {
         <div className="founder-copy"><p className="section-overline">A NOTE FROM THE FOUNDER</p><p className="founder-kicker">عن المؤسس</p><h2>حمزة الفندي</h2><p className="founder-role">كاتب وباحث ومؤسس منصة مَدار</p><div className="founder-rule" /><p>أؤمن بأن المعرفة لا تبدأ حين نمتلك الإجابات، بل حين نمتلك الشجاعة لنسائلها. وأن العقل لا يبلغ نضجه بتكرار ما يعرف، وإنما بقدرته على مراجعة ما يظن أنه يعرف.</p><p>لا أرى في الاختلاف خصومةً بالضرورة، ولا في السؤال اعتراضاً دائماً؛ فقد يكون الاختلاف نافذةً نطل منها على ما لم نره، وقد يكون السؤال أكثر صدقاً من إجابة متعجلة.</p><p>ومن هذه الرؤية جاءت مَدار: مساحة لا تبحث عن عقل يكرر الأفكار، بل عن عقول تحاورها، وتختبرها، وتمنحها فرصة للنمو والتجدد.</p><span className="founder-signature">الفكرة لا تنتهي عند صاحبها.</span></div>
       </section>
 
-      <footer className="site-footer"><Link href="/" className="footer-wordmark">مَدار<span>.</span></Link><p>مساحة للفكر والحوار والمعرفة</p><div className="footer-bottom"><span>© 2026 مَدار — جميع الحقوق محفوظة</span><span>IDEAS HAVE THEIR OWN ORBITS</span></div></footer>
+      <footer className="site-footer"><Link href="/" className="footer-wordmark"><img src="/madar-mark.svg" alt="" /><span className="footer-name">مَدار</span></Link><p>مساحة للفكر والحوار والمعرفة</p><div className="footer-bottom"><span>© 2026 مَدار — جميع الحقوق محفوظة</span><span>IDEAS HAVE THEIR OWN ORBITS</span></div></footer>
     </main>
   );
 }
