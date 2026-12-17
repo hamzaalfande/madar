@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+  <title id="title">رمز مَدار — الميم الهندسية</title>
+  <path fill="#1f3d2f" fill-rule="evenodd" d="M60 8a44 44 0 1 0 0 88 44 44 0 0 0 0-88Zm0 14a30 30 0 1 1 0 60 30 30 0 0 1 0-60Z"/>
+  <path fill="#1f3d2f" d="M74 45h14v37H74z"/>
+  <circle cx="81" cy="82" r="9" fill="#b08d57"/>
+</svg>
