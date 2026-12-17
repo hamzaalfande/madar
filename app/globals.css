@@ -12,7 +12,9 @@ a{color:inherit;text-decoration:none}
 .topline{height:34px;padding:0 6.5%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.07);color:#8e887d;font-size:10px;letter-spacing:.6px}
 .topline-mark{direction:ltr;font-family:"Playfair Display",serif;letter-spacing:2px;color:var(--gold)}
 .site-header{height:98px;padding:0 6.5%;display:flex;align-items:center;justify-content:space-between;gap:28px;background:#11110f;border-bottom:1px solid var(--line);position:relative;z-index:5}
-.wordmark{display:flex;flex-direction:column;line-height:1.15;min-width:150px}
+.wordmark{display:flex;align-items:center;gap:10px;line-height:1.15;min-width:150px;text-decoration:none}
+.brand-mark{display:block;width:42px;height:42px;flex:none}
+.wordmark-copy{display:flex;flex-direction:column;line-height:1.15}
 .wordmark-ar{font-size:35px;font-weight:800;letter-spacing:-2px;color:#f1eadc}
 .wordmark-ar span,.footer-wordmark span{color:var(--gold)}
 .wordmark-en{direction:ltr;text-align:right;font:9px "Playfair Display",serif;letter-spacing:1.5px;color:#8f8066;margin-top:4px}
@@ -42,8 +44,11 @@ a{color:inherit;text-decoration:none}
 .hero-index{position:absolute;bottom:35px;right:10%;display:flex;align-items:center;gap:13px;color:#c7bca8;font-size:11px}
 .hero-index span:first-child{font:16px "Playfair Display",serif;color:var(--gold)}
 .hero-index i{width:42px;height:1px;background:var(--gold)}
-.hero-corner{position:absolute;left:7%;bottom:30px;color:rgba(226,203,164,.55);font-size:24px;line-height:1.3;font-weight:700}
-.hero-corner span{font-size:10px;font-weight:400;letter-spacing:1px}
+.hero-corner{position:absolute;left:7%;bottom:30px;display:flex;align-items:center;gap:12px;color:rgba(226,203,164,.75);font-size:24px;line-height:1.3;font-weight:700}
+.hero-corner img{width:42px;height:42px;display:block}
+.hero-corner span{display:flex;flex-direction:column;gap:3px}
+.hero-corner strong{font-size:20px;font-weight:700}
+.hero-corner small{font-size:10px;font-weight:400;letter-spacing:1px}
 .manifesto{display:grid;grid-template-columns:.7fr 2fr .7fr;gap:35px;padding:110px 10%;background:#e9e2d5;color:#191815;align-items:center}
 .manifesto-label{align-self:start;color:#7c6747;font-size:13px;display:flex;align-items:center;gap:10px}
 .small-star{font-size:23px;color:#b18e53}
@@ -52,7 +57,7 @@ a{color:inherit;text-decoration:none}
 .manifesto h2 em{color:#9e7b45}
 .manifesto-text{max-width:600px;color:#6d675d;font-size:14px;line-height:2.3;margin:20px 0 0}
 .manifesto-aside{justify-self:end;text-align:center;color:#a88750}
-.manifesto-aside span{font-size:100px;font-weight:800;line-height:1}
+.manifesto-aside img{width:100px;height:100px;object-fit:contain;display:block;margin:0 auto 12px}
 .manifesto-aside p{font-size:12px;line-height:1.7}
 .manifesto-aside i{font-style:normal;font-size:25px}
 .section-wrap{max-width:1240px;width:82%;margin:0 auto}
@@ -103,7 +108,9 @@ a{color:inherit;text-decoration:none}
 .founder-copy>p:not(.section-overline):not(.founder-kicker):not(.founder-role){font-size:13px;line-height:2.25;color:#5f5a51;margin:0 0 12px}
 .founder-signature{display:block;color:#9a7845;font-size:16px;margin-top:22px}
 .site-footer{padding:42px 7% 20px;text-align:center;background:#10100f;color:#9d9689}
-.footer-wordmark{font-size:34px;font-weight:800;color:#eee5d6}
+.footer-wordmark{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:34px;font-weight:800;color:#eee5d6;text-decoration:none}
+.footer-wordmark img{width:40px;height:40px;display:block}
+.footer-wordmark .footer-name{color:#eee5d6}
 .site-footer>p{font-size:11px;margin:0 0 32px}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.09);padding-top:18px;display:flex;justify-content:space-between;font-size:9px;color:#777166}
 .footer-bottom span:last-child{direction:ltr;letter-spacing:1.5px;font-family:"Playfair Display",serif}
@@ -123,7 +130,8 @@ a{color:inherit;text-decoration:none}
 .library-section{padding:100px 0;background:#e9e2d5;color:#1c1b17}
 .library-section .section-head>p,.articles-section .section-head>p{color:#71695d}
 .library-feature{position:relative;display:grid;grid-template-columns:150px 1fr 50px;gap:35px;align-items:center;padding:35px;border:1px solid rgba(150,119,68,.4);min-height:230px}
-.library-emblem{width:130px;height:130px;border:1px solid #b18e53;border-radius:50%;display:grid;place-content:center;text-align:center;font-size:28px;line-height:1.15;color:#a17d46;font-weight:800}
+.library-emblem{width:130px;height:130px;border:1px solid #b18e53;border-radius:50%;display:grid;place-content:center;text-align:center}
+.library-emblem img{width:84px;height:84px;display:block}
 .content-tag{font-size:11px;color:#9b7844}
 .library-feature h3{font-size:25px;margin:8px 0;color:#211f1a}
 .library-feature p{font-size:13px;line-height:2.2;color:#6d665b;max-width:650px}
@@ -161,7 +169,8 @@ a{color:inherit;text-decoration:none}
 .submit-button{border:0;justify-content:center;cursor:pointer;margin-top:12px}
 .submit-button:disabled{opacity:.6;cursor:wait}
 .form-notice{font-size:12px;line-height:1.9;color:#715a34;padding:10px 12px;border-right:2px solid #b18e53;background:#f2eadc}
-@media(max-width:700px){.library-section,.articles-section{padding:75px 0}.library-feature{grid-template-columns:1fr;gap:18px;padding:25px}.library-emblem{width:95px;height:95px;font-size:23px}.library-number{position:absolute;left:22px;top:22px}.article-meta{gap:15px}.published-community{margin-top:30px}.participate-section{grid-template-columns:1fr;padding:75px 8%;gap:30px}.discovery-tools{margin-top:0}.community-heading{align-items:flex-start;gap:10px;flex-direction:column}}
+@media(max-width:700px){.library-section,.articles-section{padding:75px 0}.library-feature{grid-template-columns:1fr;gap:18px;padding:25px}.library-emblem{width:95px;height:95px}
+.library-emblem img{width:62px;height:62px}.library-number{position:absolute;left:22px;top:22px}.article-meta{gap:15px}.published-community{margin-top:30px}.participate-section{grid-template-columns:1fr;padding:75px 8%;gap:30px}.discovery-tools{margin-top:0}.community-heading{align-items:flex-start;gap:10px;flex-direction:column}}
 
 
 /* Accessibility: visible keyboard focus and reduced-motion support */
