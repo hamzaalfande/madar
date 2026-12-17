@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import VisitorCounter from "@/components/VisitorCounter";
 
 type PublishedArticle = { id: string; title: string; slug: string; excerpt: string; category: string; published_at: string | null; };
 
@@ -126,7 +127,7 @@ export default function Home() {
 
   return (
     <main className="site-shell">
-      <div className="topline"><span>منصة مستقلة للفكر والحوار</span><span className="topline-mark">MADAR — IDEAS IN ORBIT</span></div>
+      <div className="topline"><span>منصة مستقلة للفكر والحوار</span><span className="topline-mark">MADAR — IDEAS IN ORBIT</span><VisitorCounter /></div>
       <header className="site-header">
         <Link href="/" className="wordmark" aria-label="مَدار - الرئيسية"><span className="wordmark-ar">مَدار<span>.</span></span><span className="wordmark-en">MADAR / IDEAS IN ORBIT</span></Link>
         <nav className="main-nav" aria-label="القائمة الرئيسية">
