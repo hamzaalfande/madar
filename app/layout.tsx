@@ -8,29 +8,41 @@ const cairo = Cairo({
   variable: "--font-cairo",
 });
 
+const siteUrl = "https://madar-3xmo.vercel.app";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://madar-3xmo.vercel.app"),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "مَدار | منصة الفكر والحوار",
+    default: "مَدار | منصة عربية للفكر والحوار والفلسفة والمعرفة",
     template: "%s | مَدار",
   },
   description:
-    "مساحة فكرية للحوار والمعرفة وتبادل الآراء، حيث تلتقي الأسئلة بالأفكار.",
-  alternates: {
-    canonical: "/",
-  },
+    "مَدار منصة عربية مستقلة للفكر والحوار والفلسفة والمعرفة؛ تنشر مقالات وتأملات وأسئلة للنقاش وتفتح مساحة لتبادل الآراء والأفكار.",
+  applicationName: "مَدار",
+  keywords: [
+    "مَدار", "منصة فكرية", "منصة عربية للفكر والحوار", "الفكر والحوار",
+    "الفلسفة", "مقالات فلسفية", "مقالات فكرية", "أسئلة فلسفية",
+    "نقاش فلسفي", "مناظرات فكرية", "الحوار الثقافي", "تبادل الأفكار",
+    "الصدق والكذب", "الحقيقة والكذب", "المعرفة", "التفكير النقدي",
+  ],
+  authors: [{ name: "مَدار" }],
+  creator: "مَدار",
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "ar_JO",
     siteName: "مَدار",
+    title: "مَدار | منصة عربية للفكر والحوار والفلسفة والمعرفة",
+    description:
+      "مساحة عربية مستقلة تلتقي فيها الأفكار والأسئلة؛ مقالات فلسفية وفكرية وحوار مفتوح.",
+    url: siteUrl,
+  },
+  twitter: {
+    card: "summary_large_image",
     title: "مَدار | منصة الفكر والحوار",
-    description: "مساحة فكرية للحوار والمعرفة وتبادل الآراء، حيث تلتقي الأسئلة بالأفكار.",
-    url: "https://madar-3xmo.vercel.app",
+    description: "مساحة عربية مستقلة للفكر والحوار والفلسفة والمعرفة.",
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({
