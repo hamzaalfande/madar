@@ -28,6 +28,9 @@ export const metadata: Metadata = {
   authors: [{ name: "مَدار" }],
   creator: "مَدار",
   alternates: { canonical: "/" },
+  verification: {
+    google: "irtG0cdwcWQ6o5hKQOy_EKZjXDAVJtNS75iqu6i-p0Q",
+  },
   openGraph: {
     type: "website",
     locale: "ar_JO",
