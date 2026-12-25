@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import VisitorCounter from "@/components/VisitorCounter";
+import BooksSection from "@/components/BooksSection";
 
 type PublishedArticle = { id: string; title: string; slug: string; excerpt: string; category: string; published_at: string | null; };
 
@@ -169,7 +170,7 @@ export default function HomeClient({ publishedLinks }: { publishedLinks: React.R
       <section className="library-section" id="library">
         <div className="section-wrap">
           <div className="section-head"><div><p className="section-overline">THE MADAR LIBRARY</p><h2>المكتبة <em>الفكرية</em></h2></div><p>كتب ومشاريع ومواد للقراءة والتأمل.</p></div>
-          <div className="library-feature"><div className="library-emblem"><img src="/madar-mark.svg" alt="" /></div><div><span className="content-tag">المشروع الأول</span><h3>مساحة للكتب والأسئلة التي تتركها القراءة</h3><p>ستضم المكتبة الكتب والمشاريع الفكرية، مع مساحة خاصة لكل عمل تتيح للقارئ الانتقال من القراءة إلى السؤال والمناقشة.</p><Link href="#participate" className="text-link">ناقش فكرة قرأتها <span>↗</span></Link></div><span className="library-number">01</span></div>
+          <BooksSection />
         </div>
       </section>
 
