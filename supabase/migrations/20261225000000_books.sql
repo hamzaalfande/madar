@@ -33,9 +33,14 @@ insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_typ
 values ('madar-books', 'madar-books', true, 52428800, array['application/pdf'])
 on conflict (id) do update set public = true, file_size_limit = 52428800, allowed_mime_types = array['application/pdf'];
 
+-- Public buckets serve downloads by URL without a SELECT policy. Keep object listing
+-- restricted to the founder; Storage still enforces INSERT/DELETE policies.
 drop policy if exists "Public can read Madar books" on storage.objects;
-create policy "Public can read Madar books" on storage.objects
-  for select to anon, authenticated using (bucket_id = 'madar-books');
+drop policy if exists "Founder can inspect Madar books" on storage.objects;
+create policy "Founder can inspect Madar books" on storage.objects
+  for select to authenticated using (
+    bucket_id = 'madar-books' and (auth.jwt() ->> 'email') = 'hamzarakan07@gmail.com'
+  );
 
 drop policy if exists "Founder uploads Madar books" on storage.objects;
 create policy "Founder uploads Madar books" on storage.objects
